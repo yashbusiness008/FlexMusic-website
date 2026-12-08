@@ -1,6 +1,7 @@
 "use strict";
 const title=document.getElementById("release-title"), detail=document.getElementById("release-detail"), button=document.getElementById("download"), integrity=document.getElementById("integrity");
-function unavailable(){title.textContent="Coming soon";detail.textContent="No official APK is available yet. Check this page for the first verified release.";button.hidden=true;integrity.hidden=true;}
+const pending=document.getElementById("pending-download"), status=document.getElementById("release-status");
+function unavailable(){title.textContent="Coming soon";detail.textContent="The first public Android build is not available yet.";status.textContent="In development";button.hidden=true;pending.hidden=false;integrity.hidden=true;}
 async function load(){
   try{
     const response=await fetch("./release.json",{cache:"no-store",redirect:"error"});
@@ -12,7 +13,7 @@ async function load(){
     title.textContent="FlexMusic "+data.versionName;
     detail.textContent=(data.sizeBytes/1048576).toFixed(1)+" MB · Android APK";
     document.getElementById("digest").textContent=data.sha256;
-    button.href=apk.href;button.setAttribute("download","");button.hidden=false;integrity.hidden=false;
+    button.href=apk.href;button.setAttribute("download","");button.hidden=false;pending.hidden=true;status.textContent="Available";integrity.hidden=false;
   }catch{unavailable();}
 }
 load();
