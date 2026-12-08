@@ -14,6 +14,8 @@ async function load(){
     detail.textContent=(data.sizeBytes/1048576).toFixed(1)+" MB · Android APK";
     document.getElementById("digest").textContent=data.sha256;
     button.href=apk.href;button.setAttribute("download","");button.hidden=false;pending.hidden=true;status.textContent="Available";integrity.hidden=false;
+    document.getElementById("history-title").textContent="Version "+data.versionName;
+    document.getElementById("history-detail").textContent=typeof data.notes==="string" && data.notes.trim() ? data.notes.slice(0,2000) : "Public Android release.";
   }catch{unavailable();}
 }
 load();
